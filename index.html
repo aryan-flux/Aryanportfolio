@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aryan Bhatt — BBA Student · Digital Marketing &amp; HR</title>
+<meta name="description" content="Portfolio of Aryan Bhatt, a fresher Bachelor of Business Administration student exploring digital marketing, human resources and other roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBFAF7; --surface:#FFFFFF; --ink:#211F1C; --body:#4C4A44; --muted:#716E66; --faint:#A3A099;
+  --line:#E8E5DE; --line-dark:#D6D2C9; --edit:#B05C33; --err:#B3402A;
+  --radius:18px;
+  --shadow:0 24px 60px -32px rgba(33,31,28,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.015em}
+a{color:inherit}
+button{font-family:inherit}
+[hidden]{display:none!important}
+::selection{background:#EAE3D5}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+.wrap{width:min(1120px,100% - 3rem);margin-inline:auto}
+@media(max-width:640px){.wrap{width:calc(100% - 2.25rem)}}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#FBFAF7;padding:.55rem 1rem;border-radius:0 0 10px 0;z-index:120;text-decoration:none}
+.skip:focus{left:0}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:60;background:rgba(251,250,247,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .25s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav-inner{width:min(1120px,100% - 3rem);margin-inline:auto;height:68px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em;border-radius:6px}
+.brand-dot{color:var(--faint)}
+.nav-links{display:flex;gap:.3rem}
+.nav-link{padding:.45rem .85rem;border-radius:999px;color:var(--muted);font-size:.92rem;font-weight:500;text-decoration:none;transition:background .2s,color .2s}
+.nav-link:hover{color:var(--ink);background:rgba(33,31,28,.05)}
+.nav-link.active{color:var(--ink);background:rgba(33,31,28,.07)}
+.nav-actions{display:flex;align-items:center;gap:.5rem}
+.icon-btn{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s}
+.icon-btn:hover{background:#fff;border-color:var(--line-dark)}
+.i-close{display:none}
+.nav.open .i-burger{display:none}
+.nav.open .i-close{display:block}
+@media(max-width:760px){
+  .nav-links{position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:.2rem;background:var(--bg);border-bottom:1px solid var(--line);padding:.8rem 1.5rem 1.2rem;display:none}
+  .nav.open .nav-links{display:flex}
+  .nav-link{padding:.7rem .9rem;font-size:1rem}
+}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:inherit;font-weight:500;font-size:.95rem;padding:.72rem 1.3rem;border-radius:999px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .18s,background .2s,border-color .2s,color .2s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ink);color:#FBFAF7}
+.btn-primary:hover{background:#000;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--line-dark);background:#fff}
+.btn-light{background:#F5F3EE;color:var(--ink)}
+.btn-light:hover{background:#fff}
+.btn-sm{padding:.45rem .95rem;font-size:.85rem}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(3.5rem,8vh,6.5rem) 0 clamp(4rem,9vw,7rem)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:600;color:var(--muted);margin:0 0 1.3rem}
+.hero-name{font-size:clamp(3rem,8vw,5.4rem);font-weight:500;margin:0 0 1.3rem}
+.lede{font-size:clamp(1.05rem,1.6vw,1.22rem);color:var(--body);max-width:34rem;margin:0;line-height:1.65}
+.lede em{font-family:'Fraunces',serif;font-style:italic;font-size:1.06em}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:1.6rem 0 2rem;color:var(--muted);font-size:.95rem}
+.hero-meta .sep{color:var(--faint)}
+.meta-mail{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-dark)}
+.meta-mail:hover{text-decoration-color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.hero-photo{margin:0}
+.photo-frame{position:relative;aspect-ratio:4/5;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#ECE9E2;box-shadow:var(--shadow)}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.photo-btn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;background:rgba(251,250,247,.94);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:999px;padding:.55rem 1.05rem;font-size:.85rem;font-weight:500;color:var(--ink);cursor:pointer;box-shadow:0 8px 24px -12px rgba(33,31,28,.4)}
+.photo-btn:hover{background:#fff}
+.photo-cap{margin-top:.85rem;font-size:.85rem;color:var(--faint);text-align:center}
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-photo{max-width:420px}
+}
+
+/* ---------- sections ---------- */
+.section{padding:clamp(4.5rem,10vw,7.5rem) 0;border-top:1px solid var(--line)}
+.sec-label{display:flex;align-items:center;gap:.7rem;font-size:.76rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:0 0 1.2rem}
+.sec-label span{color:var(--ink)}
+.sec-label::after{content:"";height:1px;flex:1;background:var(--line)}
+.sec-title{font-size:clamp(1.9rem,4vw,2.7rem);margin:0 0 1rem;max-width:24ch}
+.sec-sub{color:var(--muted);max-width:56ch;margin:0}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4.5rem);margin-top:2.25rem}
+@media(max-width:880px){.about-grid{grid-template-columns:1fr}}
+.about-text p{color:var(--body);margin:0 0 1.15rem;max-width:58ch}
+.facts{display:grid;align-content:start;border-top:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:120px 1fr;gap:1rem;padding:.95rem 0;border-bottom:1px solid var(--line)}
+.fact dt{color:var(--faint);font-size:.85rem;padding-top:.15rem}
+.fact dd{margin:0;font-size:.95rem}
+.fact dd a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-dark)}
+.learning{margin-top:2.75rem}
+.learning-label{font-size:.76rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);margin:0 0 .95rem}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0}
+.chip{border:1px solid var(--line);background:var(--surface);padding:.45rem .95rem;border-radius:999px;font-size:.9rem;color:var(--body)}
+
+/* ---------- cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.25rem;margin-top:2.5rem}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.75rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--line-dark);box-shadow:0 18px 40px -28px rgba(33,31,28,.3)}
+.card-num{display:block;font-family:'Fraunces',serif;font-style:italic;color:var(--faint);font-size:1rem;margin-bottom:2.4rem}
+.card h3{font-size:1.35rem;margin:0 0 .6rem}
+.card p{color:var(--muted);font-size:.95rem;margin:0}
+.card-tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;margin-bottom:1rem}
+.card-remove{position:absolute;top:.7rem;right:.7rem;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer;font-size:1.05rem;line-height:1}
+.card-remove:hover{color:var(--err);border-color:var(--err)}
+#addProject{margin-top:1.5rem}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,5rem);align-items:start}
+@media(max-width:880px){.contact-grid{grid-template-columns:1fr}}
+.mail-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:1.8rem 0 1.4rem}
+.mail-big{font-family:'Fraunces',serif;font-size:clamp(1.15rem,2.4vw,1.6rem);text-decoration:underline;text-decoration-color:var(--line-dark);text-underline-offset:6px;word-break:break-all}
+.mail-big:hover{text-decoration-color:var(--ink)}
+.socials{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;color:var(--muted);font-size:.93rem}
+.socials-label{color:var(--faint)}
+.socials a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-dark);text-underline-offset:3px}
+.socials a:hover{text-decoration-color:var(--ink)}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(1.5rem,3vw,2.2rem);display:grid;gap:1.1rem}
+.field label{display:block;font-size:.85rem;font-weight:600;color:var(--body);margin-bottom:.4rem}
+.field input,.field textarea{width:100%;font:inherit;font-size:.95rem;padding:.75rem .95rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);transition:border-color .2s,box-shadow .2s,background .2s;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px rgba(33,31,28,.08)}
+.field.invalid input,.field.invalid textarea{border-color:var(--err);box-shadow:0 0 0 3px rgba(179,64,42,.09)}
+.field-err{display:none;color:var(--err);font-size:.8rem;margin:.35rem 0 0}
+.field.invalid .field-err{display:block}
+.form .btn-primary{justify-content:center;width:100%}
+.form-note{font-size:.82rem;color:var(--faint);margin:0}
+.form-note a{color:var(--muted)}
+.form-ok{margin:0;font-size:.9rem;color:#2E6B4F;background:#EAF3EE;border:1px solid #CFE5D8;border-radius:10px;padding:.65rem .85rem}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);padding:2rem 0}
+body.editing .footer{padding-bottom:130px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.footer-inner p{margin:0}
+.to-top{color:var(--ink);text-decoration:none;font-weight:500}
+.to-top:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- edit mode ---------- */
+.only-edit{display:none!important}
+body.editing .only-edit{display:inline-flex!important;align-items:center;gap:.45rem}
+body.editing [data-edit]{cursor:text;border-radius:6px}
+body.editing [data-edit]:hover{outline:1.5px dashed var(--edit);outline-offset:3px}
+body.editing [data-edit][contenteditable="true"]:focus{outline:2px solid var(--edit);outline-offset:2px;background:#fff}
+[data-edit]:empty::before{content:attr(data-placeholder);color:var(--faint);pointer-events:none}
+.edit-bar{position:fixed;left:50%;bottom:1.25rem;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:1rem;max-width:min(700px,calc(100% - 2rem));background:var(--ink);color:#F5F3EE;padding:.7rem .7rem .7rem 1.1rem;border-radius:16px;box-shadow:0 20px 50px -18px rgba(33,31,28,.5)}
+.edit-bar p{margin:0;font-size:.84rem;line-height:1.45}
+.edit-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#E0A458;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.edit-actions{display:flex;gap:.4rem;flex:none;margin-left:auto}
+.edit-bar .btn-ghost{border-color:rgba(255,255,255,.28);color:#F5F3EE}
+.edit-bar .btn-ghost:hover{background:rgba(255,255,255,.12)}
+@media(max-width:720px){.edit-bar{flex-wrap:wrap}.edit-bar p{flex:1 1 100%}}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;top:86px;left:50%;transform:translate(-50%,-8px);z-index:90;background:var(--ink);color:#F5F3EE;font-size:.88rem;padding:.6rem 1.15rem;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 12px 30px -12px rgba(33,31,28,.5);max-width:calc(100% - 2rem);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .edit-dot{animation:none}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="#home" data-edit="brand" data-edit-single>Aryan Bhatt<span class="brand-dot">.</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#focus">Focus</a>
+      <a class="nav-link" href="#work">Projects</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost btn-sm" id="editToggle" type="button" aria-pressed="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+        <span>Edit</span>
+      </button>
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <svg class="i-burger" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="i-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" data-edit="eyebrow" data-edit-single>BBA student · Digital marketing &amp; HR</p>
+        <h1 class="hero-name reveal" data-edit="name" data-edit-single>Aryan Bhatt</h1>
+        <p class="lede reveal" data-edit="lede">I'm a Bachelor of Business Administration student who likes understanding how brands grow and how teams work. Right now I'm exploring <em>digital marketing</em> and <em>human resources</em> — and staying open to other roles along the way.</p>
+        <div class="hero-meta reveal">
+          <span class="meta-item" data-edit="location" data-edit-single data-placeholder="City, Country">[City, Country]</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <a class="meta-item meta-mail" href="mailto:thearyanbhatt21@gmail.com">thearyanbhatt21@gmail.com</a>
+        </div>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary" href="mailto:thearyanbhatt21@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="#focus">What I'm exploring</a>
+        </div>
+      </div>
+      <figure class="hero-photo reveal">
+        <div class="photo-frame">
+          <img id="portrait" src="https://www.designarena.ai/u/c939a2a2-07e5-4b1e-be57-b8da6096ff31" alt="Portrait of Aryan Bhatt" fetchpriority="high">
+          <button class="photo-btn only-edit" id="photoBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/></svg>
+            Change photo
+          </button>
+          <input type="file" id="photoInput" accept="image/*" hidden>
+        </div>
+        <figcaption class="photo-cap" data-edit="caption" data-edit-single data-placeholder="Add a caption…">[Caption — e.g., “Aryan, between classes”]</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="wrap">
+      <p class="sec-label reveal"><span>01</span>About</p>
+      <h2 class="sec-title reveal" data-edit="about-title">A fresher with a business degree and an open mind.</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="reveal" data-edit="about-p1">I'm pursuing my Bachelor of Business Administration at [University / college name]. So far, coursework has covered marketing, organisational behaviour, finance and strategy — but what I enjoy most is connecting those ideas to real teams, real campaigns and real people.</p>
+          <p class="reveal" data-edit="about-p2">I don't have industry experience yet, and I'd rather say that honestly than dress it up. This page is a starting point: what I'm learning, what I'm curious about, and the kinds of roles I'd love to grow into.</p>
+        </div>
+        <dl class="facts reveal">
+          <div class="fact"><dt>Degree</dt><dd data-edit="fact-degree" data-edit-single data-placeholder="Your degree">BBA — [University name]</dd></div>
+          <div class="fact"><dt>Status</dt><dd data-edit="fact-status" data-edit-single>Fresher · open to internships &amp; entry-level roles</dd></div>
+          <div class="fact"><dt>Interested in</dt><dd data-edit="fact-focus" data-edit-single>Digital marketing, HR, [other areas]</dd></div>
+          <div class="fact"><dt>Email</dt><dd><a href="mailto:thearyanbhatt21@gmail.com">thearyanbhatt21@gmail.com</a></dd></div>
+        </dl>
+      </div>
+      <div class="learning reveal">
+        <p class="learning-label">Currently learning</p>
+        <ul class="chips">
+          <li class="chip" data-edit="chip1" data-edit-single data-placeholder="e.g., SEO fundamentals">[SEO fundamentals]</li>
+          <li class="chip" data-edit="chip2" data-edit-single data-placeholder="e.g., Google Analytics">[Google Analytics]</li>
+          <li class="chip" data-edit="chip3" data-edit-single data-placeholder="e.g., Social &amp; content basics">[Social &amp; content basics]</li>
+          <li class="chip" data-edit="chip4" data-edit-single data-placeholder="e.g., HR &amp; recruiting basics">[HR &amp; recruiting basics]</li>
+          <li class="chip" data-edit="chip5" data-edit-single data-placeholder="e.g., Excel &amp; data basics">[Excel &amp; data basics]</li>
+          <li class="chip" data-edit="chip6" data-edit-single data-placeholder="Add your own…">[Add your own…]</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOCUS -->
+  <section id="focus" class="section">
+    <div class="wrap">
+      <p class="sec-label reveal"><span>02</span>What I'm exploring</p>
+      <h2 class="sec-title reveal" data-edit="focus-title">Three directions, one starting point.</h2>
+      <div class="cards">
+        <article class="card reveal">
+          <span class="card-num">01</span>
+          <h3 data-edit="f1-t" data-edit-single>Digital Marketing</h3>
+          <p data-edit="f1-p">[Why it interests you — e.g., social media, content, SEO, email campaigns, ads, analytics. Replace this with your own words.]</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-num">02</span>
+          <h3 data-edit="f2-t" data-edit-single>Human Resources</h3>
+          <p data-edit="f2-p">[What draws you to HR — e.g., recruiting, people operations, training, workplace culture, employee experience…]</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-num">03</span>
+          <h3 data-edit="f3-t" data-edit-single>Open to other roles</h3>
+          <p data-edit="f3-p">[Anything else you'd happily try — sales, operations, content, startups, something else entirely…]</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="work" class="section">
+    <div class="wrap">
+      <p class="sec-label reveal"><span>03</span>Projects &amp; practice</p>
+      <h2 class="sec-title reveal" data-edit="work-title">Things I've made, practised or learned from.</h2>
+      <p class="sec-sub reveal" data-edit="work-sub" style="margin-top:.25rem">No formal work experience yet — this space is for coursework, personal projects and practice. Add your own as you go.</p>
+      <div class="cards" id="projectGrid">
+        <article class="card project reveal">
+          <button class="card-remove only-edit" type="button" aria-label="Remove this card">×</button>
+          <span class="card-tag" data-edit="p1-tag" data-edit-single data-placeholder="e.g., Marketing">[Marketing]</span>
+          <h3 data-edit="p1-t" data-edit-single data-placeholder="Project name">[Project name — e.g., “Instagram plan for a local café”]</h3>
+          <p data-edit="p1-p" data-placeholder="What you did and learned">[What you did, what you learned, tools you used — replace me.]</p>
+        </article>
+        <article class="card project reveal">
+          <button class="card-remove only-edit" type="button" aria-label="Remove this card">×</button>
+          <span class="card-tag" data-edit="p2-tag" data-edit-single data-placeholder="e.g., HR">[HR]</span>
+          <h3 data-edit="p2-t" data-edit-single data-placeholder="Project name">[e.g., “Mock hiring process for a student club”]</h3>
+          <p data-edit="p2-p" data-placeholder="What it involved">[What it involved and what you took away from it.]</p>
+        </article>
+        <article class="card project reveal">
+          <button class="card-remove only-edit" type="button" aria-label="Remove this card">×</button>
+          <span class="card-tag" data-edit="p3-tag" data-edit-single data-placeholder="e.g., Coursework">[Coursework]</span>
+          <h3 data-edit="p3-t" data-edit-single data-placeholder="Project name">[e.g., “Market research report on …”]</h3>
+          <p data-edit="p3-p" data-placeholder="What you did and learned">[The brief, your approach and the result.]</p>
+        </article>
+      </div>
+      <button class="btn btn-ghost only-edit" id="addProject" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Add a project
+      </button>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="sec-label reveal"><span>04</span>Contact</p>
+        <h2 class="sec-title reveal" data-edit="c-title">Let's talk.</h2>
+        <p class="sec-sub reveal" data-edit="c-sub" style="margin-top:.25rem">Internship, entry-level role, or just a conversation about marketing or HR — my inbox is open.</p>
+        <div class="mail-row reveal">
+          <a class="mail-big" href="mailto:thearyanbhatt21@gmail.com">thearyanbhatt21@gmail.com</a>
+          <button class="icon-btn" id="copyMail" type="button" aria-label="Copy email address">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+        <div class="socials reveal">
+          <span class="socials-label">Elsewhere —</span>
+          <a href="#" data-edit-link data-edit="soc1" data-edit-single data-placeholder="LinkedIn URL">[LinkedIn URL]</a>
+          <a href="#" data-edit-link data-edit="soc2" data-edit-single data-placeholder="Instagram URL">[Instagram URL]</a>
+          <a href="#" data-edit-link data-edit="soc3" data-edit-single data-placeholder="Add another">[Add another]</a>
+        </div>
+      </div>
+      <form id="contactForm" class="form reveal" novalidate>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name">
+          <p class="field-err" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="f-email">Your email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+          <p class="field-err" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" rows="5" placeholder="Tell me a little about the role, internship or question…"></textarea>
+          <p class="field-err" role="alert"></p>
+        </div>
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <p class="form-note">This form opens your email app with a draft addressed to <a href="mailto:thearyanbhatt21@gmail.com">thearyanbhatt21@gmail.com</a>.</p>
+        <p class="form-ok" id="formOk" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p data-edit="foot" data-edit-single>© 2025 Aryan Bhatt · An editable one-page portfolio</p>
+    <a class="to-top" href="#home">Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- edit toolbar -->
+<div class="edit-bar" id="editBar" hidden>
+  <span class="edit-dot" aria-hidden="true"></span>
+  <p><strong>Edit mode.</strong> Click any text to change it — bracketed text like [this] is a placeholder. Changes save automatically in this browser.</p>
+  <div class="edit-actions">
+    <button class="btn btn-ghost btn-sm" id="downloadHtml" type="button">Download HTML</button>
+    <button class="btn btn-ghost btn-sm" id="resetAll" type="button">Reset</button>
+    <button class="btn btn-light btn-sm" id="doneEdit" type="button">Done</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s);};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+var EMAIL="thearyanbhatt21@gmail.com";
+var KEY="aryan-bhatt-portfolio-v1";
+var store;
+try{ store=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ store={}; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(store)); }catch(e){} }
+var saveT; function saveSoon(){ clearTimeout(saveT); saveT=setTimeout(save,300); }
+
+/* toast */
+var toast=$("#toast"), toastT;
+function showToast(m){ toast.textContent=m; toast.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(function(){toast.classList.remove("show");},2600); }
+
+/* portrait: saved photo + fallback */
+var img=$("#portrait");
+var FALLBACK="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000"><rect width="800" height="1000" fill="#E9E6DF"/><text x="400" y="530" font-family="Georgia,serif" font-size="300" fill="#B7B3AA" text-anchor="middle">AB</text><text x="400" y="650" font-family="Arial,sans-serif" font-size="32" letter-spacing="10" fill="#B7B3AA" text-anchor="middle">ARYAN BHATT</text></svg>');
+img.addEventListener("error",function(){ if(img.dataset.fbk) return; img.dataset.fbk="1"; img.src=FALLBACK; });
+if(store.__photo){ img.src=store.__photo; }
+
+/* editable registry */
+var defaults={};
+$$("[data-edit]").forEach(function(el){
+  var id=el.getAttribute("data-edit");
+  defaults[id]=el.innerHTML;
+  if(store[id]!==undefined){ el.innerHTML=store[id]; }
+});
+$$("[data-edit]").forEach(function(el){ el.setAttribute("contenteditable","false"); });
+
+/* editing state */
+var editToggle=$("#editToggle"), editBar=$("#editBar"), editing=false;
+function setEditing(on){
+  editing=on;
+  document.body.classList.toggle("editing",on);
+  editBar.hidden=!on;
+  editToggle.setAttribute("aria-pressed",String(on));
+  editToggle.querySelector("span").textContent=on?"Done":"Edit";
+  $$("[data-edit]").forEach(function(el){ el.setAttribute("contenteditable",on?"true":"false"); });
+  if(on){ showToast("Edit mode — click any text to change it"); }
+  else{ save(); showToast("Changes saved in this browser"); }
+}
+editToggle.addEventListener("click",function(){ setEditing(!editing); });
+$("#doneEdit").addEventListener("click",function(){ setEditing(false); });
+$("#resetAll").addEventListener("click",function(){
+  if(confirm("Reset all text and the photo to the original version?")){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    location.reload();
+  }
+});
+function register(el){
+  var id=el.getAttribute("data-edit");
+  if(!(id in defaults)) defaults[id]=el.innerHTML;
+  if(store[id]!==undefined) el.innerHTML=store[id];
+  if(editing) el.setAttribute("contenteditable","true");
+}
+
+/* download the edited page as a standalone HTML file */
+$("#downloadHtml").addEventListener("click",function(){
+  var clone=document.documentElement.cloneNode(true);
+  var cb=clone.querySelector("body"); if(cb) cb.classList.remove("editing");
+  var ch=clone.querySelector(".nav"); if(ch) ch.classList.remove("scrolled","open");
+  $$("#editBar,#toast",clone).forEach(function(n){ if(n.parentNode) n.parentNode.removeChild(n); });
+  $$("[contenteditable]",clone).forEach(function(el){ el.removeAttribute("contenteditable"); });
+  var html="<!DOCTYPE html>\n"+new XMLSerializer().serializeToString(clone);
+  var blob=new Blob([html],{type:"text/html"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="aryan-bhatt-portfolio.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },1500);
+  showToast("Edited HTML downloaded");
+});
+
+/* live saving of edits */
+document.addEventListener("input",function(e){
+  if(!editing) return;
+  var t=e.target.closest?e.target.closest("[data-edit]"):null; if(!t) return;
+  store[t.getAttribute("data-edit")]=t.innerHTML; saveSoon();
+  if(t.hasAttribute("data-edit-link")){
+    var v=t.textContent.trim();
+    t.href=/^https?:\/\//i.test(v)?v:(v.indexOf("@")>-1?"mailto:"+v:"#");
+  }
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&editing){
+    var t=e.target.closest?e.target.closest("[data-edit-single]"):null;
+    if(t&&t.getAttribute("contenteditable")==="true"){ e.preventDefault(); t.blur(); }
+  }
+  if(e.key==="Escape"&&editing){ setEditing(false); }
+});
+document.addEventListener("paste",function(e){
+  if(!editing) return;
+  var t=e.target.closest?e.target.closest("[data-edit]"):null; if(!t) return;
+  e.preventDefault();
+  var text=(e.clipboardData||window.clipboardData).getData("text/plain");
+  document.execCommand("insertText",false,text);
+});
+document.addEventListener("click",function(e){
+  if(!editing) return;
+  var a=e.target.closest?e.target.closest("a[data-edit]"):null;
+  if(a) e.preventDefault();
+});
+
+/* photo replacement */
+$("#photoBtn").addEventListener("click",function(){ $("#photoInput").click(); });
+$("#photoInput").addEventListener("change",function(e){
+  var f=e.target.files&&e.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){ img.src=r.result; store.__photo=r.result; save(); showToast("Photo updated"); };
+  r.readAsDataURL(f);
+});
+
+/* add / remove project cards */
+var grid=$("#projectGrid");
+$("#addProject").addEventListener("click",function(){
+  var id="p"+Date.now();
+  var art=document.createElement("article");
+  art.className="card project reveal in";
+  art.innerHTML='<button class="card-remove only-edit" type="button" aria-label="Remove this card">×</button>'+
+    '<span class="card-tag" data-edit="'+id+'-tag" data-edit-single data-placeholder="e.g., Marketing">[Tag — e.g., Marketing]</span>'+
+    '<h3 data-edit="'+id+'-t" data-edit-single data-placeholder="Project name">[Project name]</h3>'+
+    '<p data-edit="'+id+'-p" data-placeholder="What you did and learned">[What you did, what you learned, tools you used.]</p>';
+  grid.appendChild(art);
+  $$("[data-edit]",art).forEach(register);
+  art.scrollIntoView({behavior:"smooth",block:"center"});
+  showToast("New card added — click its text to edit");
+});
+document.addEventListener("click",function(e){
+  var rm=e.target.closest?e.target.closest(".card-remove"):null; if(!rm) return;
+  var card=rm.closest(".project"); if(!card) return;
+  $$("[data-edit]",card).forEach(function(el){
+    delete store[el.getAttribute("data-edit")];
+    delete defaults[el.getAttribute("data-edit")];
+  });
+  card.parentNode.removeChild(card); save(); showToast("Card removed");
+});
+
+/* placeholder social links */
+document.addEventListener("click",function(e){
+  var a=e.target.closest?e.target.closest("a[data-edit-link]"):null;
+  if(a&&!editing&&a.getAttribute("href")==="#"){ e.preventDefault(); showToast("Add this link while in Edit mode"); }
+});
+
+/* nav: scrolled state, mobile menu, active section */
+var header=$(".nav"), menuBtn=$("#menuBtn");
+window.addEventListener("scroll",function(){ header.classList.toggle("scrolled",window.scrollY>10); },{passive:true});
+menuBtn.addEventListener("click",function(){
+  var open=header.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded",String(open));
+});
+$$(".nav-links a").forEach(function(a){
+  a.addEventListener("click",function(){ header.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); });
+});
+var navMap={};
+$$(".nav-link").forEach(function(l){ navMap[l.getAttribute("href").slice(1)]=l; });
+var secIO=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){
+      $$(".nav-link").forEach(function(l){ l.classList.remove("active"); });
+      var l=navMap[en.target.id]; if(l) l.classList.add("active");
+    }
+  });
+},{rootMargin:"-40% 0px -55% 0px"});
+$$("main section[id]").forEach(function(s){ secIO.observe(s); });
+
+/* reveal on scroll */
+var rIO=new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){ en.target.classList.add("in"); rIO.unobserve(en.target); }
+  });
+},{threshold:.12});
+$$(".reveal").forEach(function(el){ rIO.observe(el); });
+
+/* copy email */
+$("#copyMail").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(EMAIL).then(function(){ showToast("Email copied to clipboard"); },function(){ showToast(EMAIL); });
+  }else{
+    var ta=document.createElement("textarea");
+    ta.value=EMAIL; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); showToast("Email copied to clipboard"); }catch(e2){ showToast(EMAIL); }
+    document.body.removeChild(ta);
+  }
+});
+
+/* contact form: validation + mailto draft */
+var form=$("#contactForm"), formOk=$("#formOk");
+var fName=$("#f-name"), fEmail=$("#f-email"), fMsg=$("#f-msg");
+function setErr(input,msg){
+  var field=input.closest(".field");
+  field.classList.toggle("invalid",!!msg);
+  field.querySelector(".field-err").textContent=msg||"";
+  input.setAttribute("aria-invalid",msg?"true":"false");
+}
+function vName(v){ return v.trim().length>=2?"":"Please enter your name."; }
+function vEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())?"":"Please enter a valid email address."; }
+function vMsg(v){ return v.trim().length>=10?"":"Tell me a little more (min. 10 characters)."; }
+function check(input,fn){ var m=fn(input.value); setErr(input,m); return !m; }
+[fName,fEmail,fMsg].forEach(function(i){
+  i.addEventListener("input",function(){
+    if(i.closest(".field").classList.contains("invalid")) setErr(i,"");
+  });
+});
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var okN=check(fName,vName), okE=check(fEmail,vEmail), okM=check(fMsg,vMsg);
+  if(!(okN&&okE&&okM)){
+    showToast("Please fix the highlighted fields");
+    var bad=$(".field.invalid input, .field.invalid textarea",form);
+    if(bad) bad.focus();
+    return;
+  }
+  var name=fName.value.trim(), email=fEmail.value.trim(), msg=fMsg.value.trim();
+  var subject="Portfolio message from "+name;
+  var body=msg+"\n\n— "+name+" ("+email+")";
+  window.location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  formOk.hidden=false;
+  formOk.textContent="Opening your email app with a draft addressed to "+EMAIL+". If nothing opens, just email that address directly.";
+  showToast("Draft opened in your email app");
+});
+})();
+</script>
+</body>
+</html>
